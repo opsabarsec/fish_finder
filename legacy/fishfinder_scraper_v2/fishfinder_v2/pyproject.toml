@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fishfinder"
+version = "0.2.0"
+description = "Mediterranean fish photo collection and card-game database tools"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[tool.setuptools]
+packages = ["sources"]
+py-modules = ["scrape_fish_photos", "scrape_fish_photos_v2", "create_database"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
