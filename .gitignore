@@ -1,12 +1,12 @@
 # Generated / local data (see AGENTS.md)
 # Only the photos are ignored; retrieved/metadata and the review sheets/guidelines are tracked.
 retrieved/images/
+# The printable card PDFs in fish_game/print/ ARE tracked (owner wants them backed up).
 # Review books are generated and contain thumbnails of third-party photos
 retrieved/review/*.pdf
 db/*.sqlite3
 db/*.sqlite3-journal
 db/backups/
-fish_game/print/
 
 # Python / tooling
 __pycache__/

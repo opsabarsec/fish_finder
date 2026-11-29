@@ -34,7 +34,7 @@ fishfinder/
 │                                # inaturalist, images, manifest, progress,
 │                                # card_data, card_layout, card_render
 ├── tests/
-├── fish_game/               # rules PDFs, card-back template, print layout; print/ is generated
+├── fish_game/               # rules PDFs, card-back template, print layout; print/ holds the generated, tracked card PDFs
 ├── legacy/                  # superseded code, kept for reference only
 │   └── fishfinder_scraper_v2/
 ├── db/
@@ -193,7 +193,7 @@ The master spreadsheet is the source of truth for species and habitats. The impo
 
 ## Generated and local files
 
-- Treat `retrieved/images/`, `db/fishfinder.sqlite3` and `db/backups/` as generated/local data (git-ignored). `retrieved/metadata/` and `retrieved/review/` (manifests, review book and sheet, reviewing guidelines) are not ignored; `retrieved/review/reviewing_guidelines.md` is hand-written and must not be overwritten by code. `legacy/` is archived reference code and must not be modified.
+- Treat `retrieved/images/`, `db/fishfinder.sqlite3` and `db/backups/` as generated/local data (git-ignored). `fish_game/print/` (the printable card PDFs) is generated but **tracked**: the owner wants it backed up. The PDFs are about 23 MB, so commit a new version only when the cards really changed, never as a side effect of unrelated work. `retrieved/metadata/` and `retrieved/review/` (manifests, review book and sheet, reviewing guidelines) are not ignored; `retrieved/review/reviewing_guidelines.md` is hand-written and must not be overwritten by code. `legacy/` is archived reference code and must not be modified.
 - Do not commit large image collections or the local database unless explicitly requested. `retrieved/review/review_book.pdf` is about 25 MB and regenerated on demand; avoid committing it repeatedly.
 - If using version control, ignore generated data and local environment files in `.gitignore`.
 - Do not delete, replace, or bulk-reprocess collected images without explicit instruction.
