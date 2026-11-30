@@ -52,3 +52,9 @@ def test_card_size_fits_page_and_credit_line(tmp_path):
     assert 2 * width < PAGE_SIZES["a4"][0] and 3 * height < PAGE_SIZES["a4"][1]
     line = credit_line(_species(), _image(tmp_path), "Male")
     assert line.startswith("Sparus aurata (Male): ") and "Jane" in line
+
+
+def test_plate_icon_marks_commonly_eaten_species_only():
+    assert NOTES["Sparus aurata"].eaten and NOTES["Dicentrarchus labrax"].eaten
+    assert not NOTES["Chromis chromis"].eaten and not NOTES["Muraena helena"].eaten
+    assert 10 <= sum(n.eaten for n in NOTES.values()) < 30

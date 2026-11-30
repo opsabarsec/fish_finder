@@ -143,6 +143,31 @@ def _wave(canvas: Canvas, x: float, y: float, size: float) -> None:
     canvas.restoreState()
 
 
+def draw_plate_icon(canvas: Canvas, x: float, y: float, size: float) -> None:
+    """Plate with fork and knife (vector), lower-left corner at (x, y): "commonly eaten"."""
+    canvas.saveState()
+    centre_x, centre_y, radius = x + size / 2, y + size / 2, size * 0.3
+    canvas.setStrokeColor(CYAN_DARK)
+    canvas.setFillColor(white)
+    canvas.setLineWidth(size * 0.07)
+    canvas.setLineCap(1)
+    canvas.circle(centre_x, centre_y, radius, stroke=1, fill=1)
+    canvas.setLineWidth(size * 0.04)
+    canvas.circle(centre_x, centre_y, radius * 0.62, stroke=1, fill=0)
+    canvas.setLineWidth(size * 0.06)
+    left, right = x + size * 0.07, x + size * 0.93
+    canvas.line(left, y + size * 0.15, left, y + size * 0.85)  # fork handle + prongs
+    for dx in (-0.045, 0.045):
+        canvas.line(left + size * dx, y + size * 0.6, left + size * dx, y + size * 0.85)
+    canvas.line(right, y + size * 0.15, right, y + size * 0.85)  # knife
+    blade = canvas.beginPath()
+    blade.moveTo(right, y + size * 0.85)
+    blade.curveTo(right + size * 0.1, y + size * 0.8, right + size * 0.1, y + size * 0.55,
+                  right, y + size * 0.5)
+    canvas.drawPath(blade, stroke=1, fill=0)
+    canvas.restoreState()
+
+
 def _chip(canvas: Canvas, x: float, y: float, text: str, size: float = 6.5) -> None:
     text = _latin1(text)
     width = stringWidth(text, "Helvetica-Bold", size) + 8
@@ -296,6 +321,8 @@ def draw_card(
             canvas.setFillColor(NAVY)
             canvas.setFont("Helvetica-Bold", 10)
             canvas.drawString(panel_x + 22, cursor + 0.5, text)
+            if first_heading and card.notes.eaten:
+                draw_plate_icon(canvas, panel_x + panel_w - 20, cursor - 4, 16)
             cursor -= 2
             first_heading = False
             continue
@@ -338,7 +365,7 @@ def build_cheatsheet_pdf(
         canvas.drawCentredString(
             page[0] / 2, 8,
             f"Mediterranean Fish - identification cheat sheets - page {number + 1}/{pages}"
-            " - study aid: do not show during the game",
+            " - plate icon = commonly eaten - study aid: do not show during the game",
         )
         canvas.showPage()
         if on_page:
