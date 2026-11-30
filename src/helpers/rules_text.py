@@ -1,6 +1,6 @@
 """Text of the game rules in English, Italian and French.
 
-The three versions have the same eleven sections in the same order and describe the cards exactly
+The three versions have the same twelve sections in the same order and describe the cards exactly
 as they are printed (see ``make_cards.py``):
 
 - 30 name cards (latin name, then English / French / Italian names; no habitat),
@@ -111,6 +111,17 @@ ENGLISH = Rules(
             "species (30 photos). Full game: 30 species (90 photos).",
         ),
         (
+            "EASY MODE (CHEAT SHEETS ONLY)",
+            "For beginners and younger players. Leave the 30 name cards in the box and play with "
+            "the cheat sheets instead (one entry per species: photo, scientific name, English, "
+            "French and Italian names, distinctive signs and habitat). Set-up and turns are as "
+            "above, but you identify the fish by looking it up on the cheat sheets, using its "
+            "photo and distinctive signs, rather than matching a name card. The cheat sheets also "
+            "show the habitat, so place the photo under an environment card before you read the "
+            "Habitat panel (cover it if needed): the environment stays a separate guess. Scoring, "
+            "checking with the QR code and bonuses are unchanged.",
+        ),
+        (
             "NATURAL HISTORY NOTE",
             "Adult and juvenile damselfish, and male and female rainbow wrasse, are different "
             "appearances of the same species. The four environments are teaching categories: many "
@@ -207,6 +218,17 @@ ITALIAN = Rules(
             "scegliete 10 specie (30 foto). Partita completa: 30 specie (90 foto).",
         ),
         (
+            "MODALITÀ FACILE (SOLO SCHEDE)",
+            "Per principianti e giocatori più giovani. Lasciate le 30 carte nome nella scatola e "
+            "giocate con le schede riassuntive (una per specie: foto, nome scientifico, nomi in "
+            "inglese, francese e italiano, segni distintivi e habitat). Preparazione e turni sono "
+            "come sopra, ma il pesce si identifica cercandolo nelle schede, usando la foto e i "
+            "segni distintivi, invece di abbinare una carta nome. Le schede mostrano anche "
+            "l’habitat: collocate la foto sotto una carta ambiente prima di leggere il riquadro "
+            "Habitat (copritelo se serve): l’ambiente resta una scelta separata. Punteggio, "
+            "verifica con il codice QR e bonus non cambiano.",
+        ),
+        (
             "NOTA NATURALISTICA",
             "Castagnola adulta/giovane e donzella maschio/femmina sono varianti della stessa "
             "specie. I quattro ambienti sono categorie didattiche: molte specie usano più habitat "
@@ -300,6 +322,18 @@ FRENCH = Rules(
             "VICTOIRE ET DURÉE DE LA PARTIE",
             "Le meilleur score l'emporte une fois toutes les photos associées. Partie courte : "
             "choisissez 10 espèces (30 photos). Partie complète : 30 espèces (90 photos).",
+        ),
+        (
+            "MODE FACILE (FICHES SEULEMENT)",
+            "Pour les débutants et les plus jeunes. Laissez les 30 cartes nom dans la boîte et "
+            "jouez avec les fiches récapitulatives (une entrée par espèce : photo, nom "
+            "scientifique, noms en anglais, français et italien, signes distinctifs et habitat). "
+            "La mise en place et les tours sont les mêmes, mais on identifie le poisson en le "
+            "cherchant sur les fiches, grâce à sa photo et à ses signes distinctifs, au lieu de "
+            "l'associer à une carte nom. Les fiches indiquent aussi l'habitat : placez la photo "
+            "sous une carte environnement avant de lire l'encadré Habitat (cachez-le si "
+            "besoin) : l'environnement reste un choix séparé. Le score, la vérification par code "
+            "QR et les bonus ne changent pas.",
         ),
         (
             "NOTE NATURALISTE",

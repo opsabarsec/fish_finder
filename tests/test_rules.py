@@ -6,8 +6,8 @@ from src import make_rules
 from src.helpers.rules_text import ALL_RULES, ENGLISH, FRENCH, ITALIAN, Rules
 
 
-def test_three_languages_have_the_same_eleven_sections():
-    assert [len(rules.sections) for rules in ALL_RULES] == [11, 11, 11]
+def test_three_languages_have_the_same_twelve_sections():
+    assert [len(rules.sections) for rules in ALL_RULES] == [12, 12, 12]
     assert len({rules.filename for rules in ALL_RULES}) == 3
 
 
@@ -54,3 +54,14 @@ def test_original_sheet_is_backed_up_once(tmp_path):
     sheet.write_bytes(b"regenerated")
     assert make_rules.backup_original(sheet, backups) is False  # keeps the first version
     assert (backups / "rules.pdf").read_bytes() == b"original"
+
+
+EASY_HEADINGS = {"en": "EASY MODE", "it": "MODALITÀ FACILE", "fr": "MODE FACILE"}
+
+
+@pytest.mark.parametrize("rules", ALL_RULES, ids=lambda rules: rules.code)
+def test_easy_mode_section_exists_in_every_language(rules):
+    matches = [body for heading, body in rules.sections
+               if heading.startswith(EASY_HEADINGS[rules.code])]
+    assert len(matches) == 1
+    assert "30" in matches[0] and "QR" in matches[0]
