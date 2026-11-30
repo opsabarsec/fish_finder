@@ -133,11 +133,11 @@ def _instructions(sheet: Any) -> None:
         ("      reject      wrong fish, bad quality, market/dead fish, text on picture...", False),
         ("      unsure      leave for a second look (ignored by the import)", False),
         ("   Use each of A, B, C once per species. Leave photos you have not looked at empty.", False),
-        ("3. Only if the stored variant is wrong (Chromis chromis: adult/juvenile, Coris julis: male/female): fill 'variant_is'.", False),
+        ("3. Only if the stored variant is wrong (Chromis chromis: adult/juvenile, Coris julis and Thalassoma pavo: male/female): fill 'variant_is'.", False),
         ("4. 'notes' and 'reviewer' are optional. Licences are NOT part of this review.", False),
         ("5. If fewer than 3 photos of a species are good, pick the good ones and write 'need more photos' in notes.", False),
         ("", False),
-        ("Chromis chromis needs an adult AND a juvenile among its 3; Coris julis needs a male AND a female.", True),
+        ("Chromis chromis needs an adult AND a juvenile among its 3; Coris julis and Thalassoma pavo each need a male AND a female.", True),
         ("The Progress tab counts your picks per species. Split the species between reviewers.", False),
         ("When done: File > Download > Microsoft Excel (.xlsx) and send it back.", False),
     ]

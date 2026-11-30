@@ -77,6 +77,7 @@ def test_teaching_variants_stay_one_species(species_list):
     by_name = {s.scientific_name: s for s in species_list}
     assert by_name["Chromis chromis"].variants == ("adult", "juvenile")
     assert by_name["Coris julis"].variants == ("male", "female")
+    assert by_name["Thalassoma pavo"].variants == ("male", "female")
     assert not [n for n in by_name if "juvenile" in n.lower() or "female" in n.lower()]
 
 

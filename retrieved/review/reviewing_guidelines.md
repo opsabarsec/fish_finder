@@ -95,6 +95,7 @@ variants** among their three photos.
 |---|---|---|
 | ***Chromis chromis*** (damselfish) | at least **1 adult + 1 juvenile** | adult: dark brown-black; juvenile: bright electric blue |
 | ***Coris julis*** (rainbow wrasse) | at least **1 male + 1 female** | very different looks: the male is colourful with a broad orange zigzag band, the female is duller with a lighter stripe |
+| ***Thalassoma pavo*** (ornate wrasse) | at least **1 male + 1 female** | the male is bright green-blue with orange and purple marks, the female is brownish-olive with a pale stripe along the side |
 
 The book shows the variant stored for each photo ("stored: juvenile"). It can be wrong. If a photo's stored
 variant is wrong (an "adult" photo that is clearly a juvenile, or a female labelled male), choose the right

@@ -64,7 +64,7 @@ The full rules are in three languages, one A4 page each:
 
 The three photos of a species are meant to be genuinely different: **A** a clear side view,
 **B** behaviour or the fish in its habitat, **C** a detail or a colour/size variation. *Chromis
-chromis* (adult and juvenile) and *Coris julis* (male and female) are one species each, with both
+chromis* (adult and juvenile) and *Coris julis* and *Thalassoma pavo* (male and female) are one species each, with both
 variants among their three photos.
 
 Sheets as printed (US Letter, 2 columns × 4 rows of 85.7 × 59.1 mm cards; odd PDF pages are fronts,
@@ -109,6 +109,7 @@ python main.py review export                    # 4. review book + sheet for rev
 python main.py review import --dry-run          # 5. check the filled sheet, then run it without --dry-run
 python main.py cards                            # 6. printable cards (PDF)
 python main.py rules                            # 7. rules sheets in EN / IT / FR (PDF)
+python main.py cheatsheets                      # 8. species cheat sheets (PDF, study aid)
 ```
 
 Every long command shows a progress bar and ends with a plain-text report of what it did.

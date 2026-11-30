@@ -22,6 +22,7 @@ MASTER_XLSX = BASE_DIR / "Mediterranean_Fish_Game_Master_Database.xlsx"
 ALLOWED_VARIANTS: dict[str, tuple[str, ...]] = {
     "Chromis chromis": ("adult", "juvenile"),
     "Coris julis": ("male", "female"),
+    "Thalassoma pavo": ("male", "female"),
 }
 ALL_VARIANTS = ("adult", "juvenile", "male", "female")
 

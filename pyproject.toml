@@ -39,3 +39,4 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "src/review_sheet.py" = ["E501"]  # long instruction text
 "src/helpers/rules_text.py" = ["E501"]  # long prose
+"src/helpers/cheatsheet_text.py" = ["E501"]  # long prose

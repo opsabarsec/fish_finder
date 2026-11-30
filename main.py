@@ -9,6 +9,7 @@ Run from the project root (after ``python -m pip install -e .``)::
     python main.py review export                                  # fill-in review spreadsheet
     python main.py review import --dry-run                        # check filled sheet, then import
     python main.py cards --include-pending                        # printable card PDFs
+    python main.py cheatsheets                                    # species cheat sheets
     python main.py rules                                          # French rules sheet (PDF)
 
 Any arguments after the sub-command are passed through to that step. ``all`` forwards them
@@ -23,12 +24,16 @@ from src import (
     add_local_photos,
     create_database,
     make_cards,
+    make_cheatsheets,
     make_rules,
     review_sheet,
     scrape_fish_photos,
 )
 
-USAGE = "usage: python main.py {scrape|add-photos|database|review|cards|rules|all} [options]"
+USAGE = (
+    "usage: python main.py "
+    "{scrape|add-photos|database|review|cards|cheatsheets|rules|all} [options]"
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -50,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
         return make_rules.main(options)
     if command == "cards":
         return make_cards.main(options)
+    if command == "cheatsheets":
+        return make_cheatsheets.main(options)
     if command == "all":
         print("=== Step 1/2: collecting photos ===")
         status = scrape_fish_photos.main(options)

@@ -6,9 +6,10 @@ Project instructions for coding agents working in this repository.
 
 Fishfinder is a local Python project for collecting, cataloguing, and reviewing photographs of Mediterranean shallow-water fish. The material supports an educational card game with 30 species, Italian/English/French common names, one photo card and one matching name card per species, four habitat categories, and eight habitat cards.
 
-Two teaching comparisons must remain variants of the same species:
+Teaching comparisons (listed below) must remain variants of the same species:
 - *Chromis chromis*: adult and juvenile.
 - *Coris julis*: male and female.
+- *Thalassoma pavo*: male and female (added later; same rules).
 
 The card backs use a cyan-blue design with a large white snorkelling mask/snorkel logo. Keep this direction consistent if card-generation features are added.
 
@@ -29,6 +30,7 @@ fishfinder/
 │   ├── add_local_photos.py      # registers photos the owner added by hand (never renames files)
 │   ├── make_rules.py            # rules sheets (EN, IT, FR) PDF; text in helpers/rules_text.py
 │   ├── review_sheet.py          # review workbook export / import of decisions
+│   ├── make_cheatsheets.py      # species cheat sheets PDF; text in helpers/cheatsheet_text.py
 │   ├── make_cards.py            # printable card PDFs (photo cards with QR backs, name cards)
 │   └── helpers/                 # config, text, licensing, candidates, commons_api,
 │                                # inaturalist, images, manifest, progress,
@@ -146,7 +148,7 @@ Each manifest row records `source_name`, `source_page`, `original_image_url`, `s
 ## Species and habitat requirements
 
 - Adult and juvenile *Chromis chromis* remain linked to one species record; record the image variant as `adult` or `juvenile`.
-- Male and female *Coris julis* remain linked to one species record; record the image variant as `male` or `female`.
+- Male and female *Coris julis* and *Thalassoma pavo* remain linked to one species record; record the image variant as `male` or `female`.
 - Do not create duplicate species records for sex or life-stage variants.
 - Habitat associations may be non-exclusive. Distinguish primary and secondary associations when curated.
 - Do not infer a species' habitat association solely from the background of one photograph.
@@ -186,6 +188,10 @@ Each manifest row records `source_name`, `source_page`, `original_image_url`, `s
 - Photo-card backs carry a QR code with the same facts as the matching name card (scientific name, IT/EN/FR names, habitats). Natural-language answers must never be printed on a photo-card back. Keep the QR payload short so it stays scannable.
 - Card backs follow `fish_game/images/Mediterranean Snorkel Card.png` (cyan with white mask/snorkel logo). The layout constants are measured from `fish_game/images/printout.jpg`.
 - Only `approved` images are printed by default, in the reviewer's slot order A, B, C. `--include-pending` is a draft mode and must mark cards as DRAFT. Keep photographer credit and licence on photo fronts.
+
+## Cheat sheets
+
+- `python main.py cheatsheets` builds `fish_game/print/cheat_sheets.pdf` (A4 landscape, 6 species per page, then a photo-credits page), modelled on `Mediterranean Fish Identification Guide example.png`. Pictures are the reviewed real photographs (slot A; one per variant for *Chromis chromis*, *Coris julis* and *Thalassoma pavo*), never generated art. Habitats come from the database; distinctive signs, depth and size are hand-written in `src/helpers/cheatsheet_text.py` (one entry per species; a test enforces all 30). It is a study aid: it shows habitats, so it must not be used during play.
 
 ## Spreadsheet curation
 
